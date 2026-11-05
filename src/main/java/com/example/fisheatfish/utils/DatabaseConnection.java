@@ -7,9 +7,15 @@ import com.example.fisheatfish.game.PlayerScore;
 
 public class DatabaseConnection {
 
-    private static final String URL = "jdbc:mysql://localhost:3306/authentication"; // Your database URL
-    private static final String USER = "root"; // Replace with your MySQL username
-    private static final String PASSWORD = "REMOVED"; // Replace with your MySQL password
+    // Database settings come from environment variables so no password is stored in the code.
+    private static final String URL = envOrDefault("DB_URL", "jdbc:mysql://localhost:3306/authentication");
+    private static final String USER = envOrDefault("DB_USER", "root");
+    private static final String PASSWORD = envOrDefault("DB_PASSWORD", "");
+
+    private static String envOrDefault(String name, String fallback) {
+        String value = System.getenv(name);
+        return (value == null || value.isEmpty()) ? fallback : value;
+    }
 
     // Method to establish and return a connection to the database
     public static Connection getConnection() {
