@@ -1,5 +1,6 @@
 package com.example.fisheatfish.game;
 
+import com.example.fisheatfish.utils.Resources;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
@@ -22,8 +23,8 @@ public class PlayerFish extends Fish {
         setTranslateY(300); // Set Y to the center of the screen
 
         // Initialize the images for both directions
-        fishImageRight = new Image("C:\\Users\\User\\IdeaProjects\\fisheatfish\\fisheatfish\\src\\main\\resources\\images\\fish\\playerfish\\moveright.png");  // Image for moving right
-        fishImageLeft = new Image("C:\\Users\\User\\IdeaProjects\\fisheatfish\\fisheatfish\\src\\main\\resources\\images\\fish\\playerfish\\moveleft.png");   // Image for moving left
+        fishImageRight = new Image(Resources.url("/images/fish/playerfish/moveright.png"));  // Image for moving right
+        fishImageLeft = new Image(Resources.url("/images/fish/playerfish/moveleft.png"));   // Image for moving left
 
         // Initialize the ImageView with the right-facing fish image
         fishImageView = new ImageView(fishImageRight);

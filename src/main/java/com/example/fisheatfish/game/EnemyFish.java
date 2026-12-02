@@ -1,5 +1,6 @@
 package com.example.fisheatfish.game;
 
+import com.example.fisheatfish.utils.Resources;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
@@ -25,10 +26,10 @@ public class EnemyFish extends Fish {
     // Method to get the appropriate image for each type of enemy fish
     private Image getFishImageByType(FishType type) {
         return switch (type) {
-            case SMALL -> new Image("C:\\Users\\User\\IdeaProjects\\fisheatfish\\fisheatfish\\src\\main\\resources\\images\\fish\\enemyfish\\smallfish.png");  // Path to the small fish image
-            case MEDIUM -> new Image("C:\\Users\\User\\IdeaProjects\\fisheatfish\\fisheatfish\\src\\main\\resources\\images\\fish\\enemyfish\\mediumfish.png");  // Path to the medium fish image
-            case LARGE -> new Image("C:\\Users\\User\\IdeaProjects\\fisheatfish\\fisheatfish\\src\\main\\resources\\images\\fish\\enemyfish\\bigfish.png");  // Path to the large fish image
-            case GIANT -> new Image("C:\\Users\\User\\IdeaProjects\\fisheatfish\\fisheatfish\\src\\main\\resources\\images\\fish\\enemyfish\\giantfish.png");  // Path to the giant fish image
+            case SMALL -> new Image(Resources.url("/images/fish/enemyfish/smallfish.png"));  // Path to the small fish image
+            case MEDIUM -> new Image(Resources.url("/images/fish/enemyfish/mediumfish.png"));  // Path to the medium fish image
+            case LARGE -> new Image(Resources.url("/images/fish/enemyfish/bigfish.png"));  // Path to the large fish image
+            case GIANT -> new Image(Resources.url("/images/fish/enemyfish/giantfish.png"));  // Path to the giant fish image
         };
     }
 

@@ -1,5 +1,6 @@
 package com.example.fisheatfish.game;
 
+import com.example.fisheatfish.utils.Resources;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.Group;
@@ -22,7 +23,6 @@ import java.util.List;
 import java.util.Random;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
-import java.io.File;
 
 public class GameScene {
 
@@ -73,10 +73,10 @@ public class GameScene {
         this.gameOverPanel = new GameOverPanel(); // Initialize GameOverPanel
 
         // Load sounds
-        bgmPlayer = createMediaPlayer("C:\\Users\\User\\IdeaProjects\\fisheatfish\\fisheatfish\\src\\main\\resources\\sound\\bgm.wav");
-        eatSoundPlayer = createMediaPlayer("C:\\Users\\User\\IdeaProjects\\fisheatfish\\fisheatfish\\src\\main\\resources\\sound\\eating (mp3cut.net).mp3");
-        levelUpSoundPlayer = createMediaPlayer("C:\\Users\\User\\IdeaProjects\\fisheatfish\\fisheatfish\\src\\main\\resources\\sound\\levelup.mp3");
-        gameOverSoundPlayer = createMediaPlayer("C:\\Users\\User\\IdeaProjects\\fisheatfish\\fisheatfish\\src\\main\\resources\\sound\\collision.mp3");
+        bgmPlayer = createMediaPlayer(Resources.url("/sound/bgm.wav"));
+        eatSoundPlayer = createMediaPlayer(Resources.url("/sound/eating (mp3cut.net).mp3"));
+        levelUpSoundPlayer = createMediaPlayer(Resources.url("/sound/levelup.mp3"));
+        gameOverSoundPlayer = createMediaPlayer(Resources.url("/sound/collision.mp3"));
     }
 
     private void playLevelUpSound() {
@@ -86,14 +86,14 @@ public class GameScene {
 
 
     private MediaPlayer createMediaPlayer(String filePath) {
-        Media media = new Media(new File(filePath).toURI().toString());
+        Media media = new Media(filePath);
         MediaPlayer player = new MediaPlayer(media);
         return player;
     }
 
     private void addBackground(Group root) {
         // Load the background image from the resources folder
-        Image backgroundImage = new Image("C:\\Users\\User\\IdeaProjects\\fisheatfish\\fisheatfish\\src\\main\\resources\\images\\fish\\Background\\sea.jpeg");
+        Image backgroundImage = new Image(Resources.url("/images/fish/Background/sea.jpeg"));
 
         // Create an ImageView for the background
         ImageView backgroundImageView = new ImageView(backgroundImage);
